@@ -65,6 +65,8 @@ from companies_house import Registrum
 reg = Registrum("your-registrum-key")        # or set REGISTRUM_API_KEY
 reg.financials("445790")                     # figures from filed accounts, where available
 reg.financials("3863497", scanned=True)      # reads accounts filed as a scan
+list_id = reg.start_accounts_list(["3863497", "2770940"])  # up to 1,000 companies
+reg.accounts_list(list_id)                 # its status, results and errors
 reg.psc_chain("445790")                      # follows corporate owners upwards
 reg.bundle("445790", include=["profile", "financials", "psc"])
 ```

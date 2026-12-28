@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import json
+
+import httpx
 import pytest
 from conftest import Script, load, reply
 
@@ -59,6 +62,19 @@ def test_financials_reads_a_scan_only_when_asked(clock):
     c.financials("3863497")
     assert s.requests[0].url.params["scanned"] == "true"
     assert "scanned" not in s.requests[1].url.params
+
+
+def test_accounts_list_starts_with_a_post_and_is_read_back(clock):
+    listing = {"batch_id": "b1", "status": "complete", "results": [], "errors": {}}
+    s = Script(httpx.Response(202, json={"batch_id": "b1", "status": "queued"}),
+               httpx.Response(200, json=listing))
+    c = client(s, clock)
+    list_id = c.start_accounts_list(["3863497", 2770940])
+    assert c.accounts_list(list_id) == listing
+    assert s.requests[0].method == "POST"
+    assert json.loads(s.requests[0].content) == {
+        "company_numbers": ["3863497", "2770940"], "include": "accounts"}
+    assert str(s.requests[1].url).endswith("/v1/batch/b1")
 
 
 def test_key_read_from_environment(clock, monkeypatch):

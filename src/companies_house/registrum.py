@@ -83,6 +83,22 @@ class Registrum:
         return self._get(f"/v1/company/{normalise_number(number)}/financials",
                          scanned="true" if scanned else None)
 
+    def start_accounts_list(self, numbers: Iterable[Union[str, int]]) -> str:
+        """Queue up to 1,000 companies and get back the list's id for `accounts_list`.
+
+        Runs in the background, scans included. Each company with figures costs 1 call, or 3
+        when read from a scan. Needs a trial, Accounts, Pro or Enterprise key."""
+        if not self.api_key:
+            raise AuthError(NO_KEY)
+        self._t.headers["X-API-Key"] = self.api_key
+        return self._t.request("POST", "/v1/batch", json={
+            "company_numbers": [str(n) for n in numbers], "include": "accounts"})["batch_id"]
+
+    def accounts_list(self, list_id: str) -> dict:
+        """Status, `results` and `errors` of a list. Free to call. `status` is `queued` or
+        `processing` until it ends."""
+        return self._get(f"/v1/batch/{list_id}")
+
     def psc_chain(self, number: Union[str, int], *, max_depth: Optional[int] = None) -> dict:
         """Follow corporate persons with significant control up to the people behind them."""
         return self._get(f"/v1/company/{normalise_number(number)}/psc/chain",
