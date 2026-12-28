@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 - 2026-12-28
+
+- `Registrum.financials(number, scanned=True)` reads the figures from accounts filed as a scan.
+  Calls without it send the same request as before.
+
 ## 0.2.0 - 2026-10-15
 
 First release on PyPI. Same code as the unpublished 0.1.0. The `companies-house` name

@@ -74,9 +74,14 @@ class Registrum:
         return self._get("/v1/search", q=query, items_per_page=items_per_page,
                          start_index=start_index)
 
-    def financials(self, number: Union[str, int]) -> dict:
-        """Structured figures from filed accounts, which the official API does not return."""
-        return self._get(f"/v1/company/{normalise_number(number)}/financials")
+    def financials(self, number: Union[str, int], *, scanned: bool = False) -> dict:
+        """Structured figures from filed accounts, which the official API does not return.
+
+        Some accounts are filed as a scan and come back with `available: False` and
+        `unavailable_reason: "image_pdf"`. Pass `scanned=True` to have the figures read from
+        the scan with AI. That needs a trial, Accounts, Pro or Enterprise key."""
+        return self._get(f"/v1/company/{normalise_number(number)}/financials",
+                         scanned="true" if scanned else None)
 
     def psc_chain(self, number: Union[str, int], *, max_depth: Optional[int] = None) -> dict:
         """Follow corporate persons with significant control up to the people behind them."""

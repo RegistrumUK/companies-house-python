@@ -52,6 +52,15 @@ def test_search_financials_psc_chain_bundle_paths(clock):
     assert fin["company_number"] == "00445790"
 
 
+def test_financials_reads_a_scan_only_when_asked(clock):
+    s = Script(reply("reg_financials"), reply("reg_financials"))
+    c = client(s, clock)
+    c.financials("3863497", scanned=True)
+    c.financials("3863497")
+    assert s.requests[0].url.params["scanned"] == "true"
+    assert "scanned" not in s.requests[1].url.params
+
+
 def test_key_read_from_environment(clock, monkeypatch):
     monkeypatch.setenv("REGISTRUM_API_KEY", "reg_env")
     s = Script(reply("reg_company"))

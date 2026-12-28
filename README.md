@@ -64,9 +64,12 @@ from companies_house import Registrum
 
 reg = Registrum("your-registrum-key")        # or set REGISTRUM_API_KEY
 reg.financials("445790")                     # figures from filed accounts, where available
+reg.financials("3863497", scanned=True)      # reads accounts filed as a scan
 reg.psc_chain("445790")                      # follows corporate owners upwards
 reg.bundle("445790", include=["profile", "financials", "psc"])
 ```
+
+Many companies file their accounts as a scan, which has no data in it to parse. With `scanned=True` the figures are read from the page images with AI and labelled `scanned_pdf_ai`. It needs a trial, Accounts, Pro or Enterprise key.
 
 No key yet? Ask for a trial with an email address:
 
