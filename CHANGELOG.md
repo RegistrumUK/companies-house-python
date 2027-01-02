@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 - 2027-01-02
+
+- README only: reading a scan now costs one call, and when to build your own parser instead.
+
 ## 0.4.0 - 2026-12-28
 
 - `Registrum.start_accounts_list(numbers)` and `Registrum.accounts_list(list_id)`: accounts figures

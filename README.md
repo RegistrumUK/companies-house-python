@@ -57,6 +57,8 @@ The clock and sleep are injectable (`clock=`, `sleep=`), so you can test your ow
 
 ## Need financials or ownership chains?
 
+For names, officers and filing dates, the official API is all you need. For figures, scans or traced owners, you can write a parser or call one: [when to build and when to call](https://registrum.co.uk/guides/build-or-buy-companies-house-accounts-parser).
+
 The official API returns filing metadata, not figures, and gives you one PSC level at a time. [Registrum](https://registrum.co.uk/?utm_source=pypi) is a hosted API over the same data that adds structured financials from filed accounts and the full ownership chain to the people at the top. The client has the same shape:
 
 ```python
@@ -71,7 +73,7 @@ reg.psc_chain("445790")                      # follows corporate owners upwards
 reg.bundle("445790", include=["profile", "financials", "psc"])
 ```
 
-Many companies file their accounts as a scan, which has no data in it to parse. With `scanned=True` the figures are read from the page images with AI and labelled `scanned_pdf_ai`. It needs a trial, Accounts, Pro or Enterprise key.
+Many companies file their accounts as a scan, which has no data in it to parse. With `scanned=True` the figures are read from the page images with AI and labelled `scanned_pdf_ai`. It costs one call like any other company, and needs a trial, Accounts, Pro or Enterprise key.
 
 No key yet? Ask for a trial with an email address:
 
